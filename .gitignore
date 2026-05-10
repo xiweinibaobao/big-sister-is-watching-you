@@ -1,0 +1,9 @@
+# Local and generated files
+.DS_Store
+Thumbs.db
+
+# Keep unrelated workspace projects out of this Pages repository.
+/career-ops/
+/essaypilot/
+/html-demo/
+/repo_inspect_essaypilot/

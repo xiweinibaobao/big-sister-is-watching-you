@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Big Sister Is Watching You</title>
+    <style>
+      :root {
+        --ink: #f7efe1;
+        --muted: #c5bba6;
+        --alert: #e34f3f;
+        --panel: rgba(20, 18, 16, 0.72);
+        --line: rgba(247, 239, 225, 0.18);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        min-height: 100%;
+        cursor: url("cursor.png") 12 12, auto;
+      }
+
+      body {
+        min-height: 100vh;
+        margin: 0;
+        font-family: Arial, "Microsoft YaHei", sans-serif;
+        color: var(--ink);
+        background: #15120f url("bg.png") center / cover fixed;
+      }
+
+      body::before {
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        content: "";
+        background:
+          linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+          radial-gradient(circle at 50% 35%, rgba(227, 79, 63, 0.24), transparent 28%),
+          rgba(8, 7, 6, 0.3);
+        background-size: 42px 42px, 42px 42px, auto, auto;
+      }
+
+      main {
+        display: grid;
+        min-height: 100vh;
+        place-items: center;
+        padding: 32px 18px;
+      }
+
+      .watch-panel {
+        width: min(920px, 100%);
+        border: 1px solid var(--line);
+        background: var(--panel);
+        box-shadow: 0 28px 80px rgba(0, 0, 0, 0.42);
+        backdrop-filter: blur(12px);
+      }
+
+      .frame {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 260px;
+        gap: 28px;
+        padding: 30px;
+      }
+
+      .screen {
+        min-height: 360px;
+        border: 1px solid var(--line);
+        background:
+          linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0)),
+          rgba(0, 0, 0, 0.28);
+        padding: clamp(24px, 5vw, 58px);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .screen::after {
+        position: absolute;
+        inset: auto 0 0;
+        height: 116px;
+        content: "";
+        background: url("frame_front.webp") center bottom / cover no-repeat;
+        opacity: 0.84;
+        pointer-events: none;
+      }
+
+      .tag {
+        color: var(--alert);
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        max-width: 650px;
+        margin: 18px 0;
+        font-size: clamp(44px, 8vw, 92px);
+        line-height: 0.92;
+        letter-spacing: 0;
+      }
+
+      p {
+        max-width: 560px;
+        margin: 0;
+        color: var(--muted);
+        font-size: 18px;
+        line-height: 1.7;
+      }
+
+      .status {
+        display: grid;
+        gap: 14px;
+        align-content: start;
+      }
+
+      .eye {
+        width: 100%;
+        aspect-ratio: 1;
+        border: 1px solid var(--line);
+        background: url("sprite.webp") center / cover no-repeat;
+      }
+
+      .metric {
+        border-top: 1px solid var(--line);
+        padding-top: 14px;
+      }
+
+      .metric span {
+        display: block;
+        color: var(--muted);
+        font-size: 12px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+
+      .metric strong {
+        display: block;
+        margin-top: 5px;
+        font-size: 22px;
+      }
+
+      @media (max-width: 760px) {
+        .frame {
+          grid-template-columns: 1fr;
+          padding: 18px;
+        }
+
+        .screen {
+          min-height: 320px;
+        }
+
+        .eye {
+          max-width: 220px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section class="watch-panel" aria-label="Big Sister monitoring screen">
+        <div class="frame">
+          <div class="screen">
+            <div class="tag">Public Broadcast 01</div>
+            <h1>Big Sister Is Watching You</h1>
+            <p>
+              一切已经上线。屏幕亮起，信号稳定，访问者会在入口处看到这条安静而明确的提醒。
+            </p>
+          </div>
+          <aside class="status" aria-label="Deployment status">
+            <div class="eye" role="img" aria-label="Red surveillance eye"></div>
+            <div class="metric">
+              <span>Signal</span>
+              <strong>Online</strong>
+            </div>
+            <div class="metric">
+              <span>Branch</span>
+              <strong>main / root</strong>
+            </div>
+            <div class="metric">
+              <span>Mode</span>
+              <strong>GitHub Pages</strong>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
